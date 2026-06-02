@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supreme Master Plan - Unified HMS Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div class="bear-banner">
+        🐻 BEAR ANIMATION: 'Hii Sir / Mam! Welcome to VVIP Experience' 🐻
+    </div>
+
+    <div id="authViewSection" class="view-section active-view">
+        <header class="luxury-header">
+            <h1>Supreme Master<br>plan</h1>
+            <p>Luxury suites for people on the go</p>
+        </header>
+        <main class="auth-workspace">
+            <div class="auth-pod">
+                <h2>VVIP Authentication Interface</h2>
+                <form id="gateKeyForm" onsubmit="routeAccessProtocol(event)">
+                    <div class="form-group">
+                        <label for="gateKey">Enter Runtime Vehicle Gate Key</label>
+                        <input type="password" id="gateKey" required autocomplete="off">
+                    </div>
+                    <button type="submit" class="flat-btn">Initialize Portal Workspace</button>
+                </form>
+
+                <div style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; width: 100%;">
+                    <button type="button" class="flat-btn" style="background: #14141C; color: #FFB300; border: 1px solid #FFB300;" onclick="directGuestBypassEngine()">
+                        📱 Direct Guest Portal Access
+                    </button>
+                </div>
+            </div>
+        </main>
+        <footer class="luxury-footer">
+            <h2>Supreme</h2>
+            <p>VVIP HMS Platform Deployed By Mr. G</p>
+        </footer>
+    </div>
+
+    <div id="ownerViewSection" class="view-section">
+        <div class="owner-body-wrapper">
+            <div class="dash-navbar">
+                <h1 id="dashTitleText">Supreme Owner Control Panel</h1>
+                <button class="exit-btn" onclick="resetToGateway()">Log Out</button>
+            </div>
+            
+            <div class="grid-9box">
+                <div class="rigid-box" style="grid-column: span 3; text-align: left; padding: 25px; align-items: stretch; justify-content: flex-start;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid rgba(255,179,0,0.3); padding-bottom: 10px;">
+                        <span style="font-size: 1.3rem; font-weight: 700; color: #FFB300; letter-spacing: 1px;">📡 RECEPTION MATRIX CORE PIPELINE</span>
+                        <span id="receptionCountBadge" style="background: #FFB300; color: #000; padding: 4px 12px; font-weight: 900; font-size: 0.8rem; border-radius: 2px;">0 ORDERS</span>
+                    </div>
+                    
+                    <div id="globalLogsStream" class="order-logs-scroll-box" style="max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                        <div class="empty-dept" style="color: #8C8C96; font-size: 0.9rem; font-style: italic; text-align: center; padding: 30px 0;">
+                            No live transactions passing through pipeline. Waiting for Guest QR scan...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rigid-box" onclick="bypassViewToGuest()" style="cursor: pointer;">
+                    <span class="box-icon">📱</span>
+                    <div class="box-title">Guest QR Portal</div>
+                    <div class="box-subtitle">Tables 1-50 & Rooms 101-120 Auto Engine</div>
+                </div>
+
+                <div class="rigid-box" style="text-align: left; padding: 20px; align-items: stretch; justify-content: flex-start;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(255,179,0,0.2); padding-bottom: 5px;">
+                        <span class="box-title" style="font-size: 0.95rem;">🍳 Kitchen Dept</span>
+                        <span id="kitchenBadge" style="color: #FFB300; font-weight: 900; font-size: 0.9rem;">(0)</span>
+                    </div>
+                    <div id="kitchenList" style="font-size: 0.8rem; color: #A4A4AF; max-height: 150px; overflow-y: auto; width: 100%;">
+                        <div class="empty-dept">Waiting...</div>
+                    </div>
+                </div>
+
+                <div class="rigid-box" style="text-align: left; padding: 20px; align-items: stretch; justify-content: flex-start;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(255,179,0,0.2); padding-bottom: 5px;">
+                        <span class="box-title" style="font-size: 0.95rem;">🍾 Bar Dept</span>
+                        <span id="barBadge" style="color: #FFB300; font-weight: 900; font-size: 0.9rem;">(0)</span>
+                    </div>
+                    <div id="barList" style="font-size: 0.8rem; color: #A4A4AF; max-height: 150px; overflow-y: auto; width: 100%;">
+                        <div class="empty-dept">Waiting...</div>
+                    </div>
+                </div>
+
+                <div class="rigid-box" style="text-align: left; padding: 20px; align-items: stretch; justify-content: flex-start;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(255,179,0,0.2); padding-bottom: 5px;">
+                        <span class="box-title" style="font-size: 0.95rem;">🧹 Housekeeping</span>
+                        <span id="hkBadge" style="color: #FFB300; font-weight: 900; font-size: 0.9rem;">(0)</span>
+                    </div>
+                    <div id="hkList" style="font-size: 0.8rem; color: #A4A4AF; max-height: 150px; overflow-y: auto; width: 100%;">
+                        <div class="empty-dept">Waiting...</div>
+                    </div>
+                </div>
+
+                <div class="rigid-box" onclick="alert('Accessing Dynamic No-Code Menu Price Setup...')">
+                    <span class="box-icon">⚙️</span><div class="box-title">Dynamic Menu</div><div class="box-subtitle">Price Control Engine</div>
+                </div>
+                <div class="rigid-box" onclick="alert('Activating Print Receipt Split QR Engine...')">
+                    <span class="box-icon">🧾</span><div class="box-title">Printing & Split</div><div class="box-subtitle">Variable Accounting Matrix</div>
+                </div>
+                <div class="rigid-box" onclick="alert('System Core Architecture Security Node Status: Stable')">
+                    <span class="box-icon">⛓️</span><div class="box-title">Architecture</div><div class="box-subtitle">Database connection paths</div>
+                </div>
+                <div class="rigid-box" onclick="alert('Decrypting Historical Transactional Ledger Log Matrix...')">
+                    <span class="box-icon">📜</span><div class="box-title">Audit History</div><div class="box-subtitle">Consolidated logs ledger</div>
+                </div>
+            </div>
+
+            <div id="mrgGodConsolePod" class="master-lockout-panel" style="display: none;">
+                <h3>Mr. G's Immutable Master Root Switch</h3>
+                <p>Remote operational lockdown interface. Application runtime bypass control vector.</p>
+                <div class="lock-actions-row">
+                    <button class="action-btn btn-lock" onclick="triggerSystemLockout(true)">Force Suspend Application Access</button>
+                    <button class="action-btn btn-unlock" onclick="triggerSystemLockout(false)">Renew 6-Month Operations Lease</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <!-- ========================================================================== -->
+    <!-- VIEW BLOCK 3: GUEST SELECTION MATRIX HUB (FULLY HYBRID INTEGRATED STYLING) -->
+    <!-- ========================================================================== -->
+    <div id="guestViewSection" class="view-section" style="background: #0F0F14; min-height: 100vh; padding: 20px 10px; color: #FFF; font-family: sans-serif;">
+        <div class="guest-body-wrapper" style="max-width: 800px; margin: 0 auto;">
+            <div class="portal-container" style="background: #14141C; border: 1px solid rgba(255,179,0,0.15); padding: 20px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                
+                <!-- Top Header Dynamic Routing Information Bar -->
+                <div class="node-routing-bar" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-left: 4px solid #FFB300; padding-left: 15px; margin-bottom: 25px; gap: 15px;">
+                    <div>
+                        <h2 style="margin: 0; font-size: 1.2rem; letter-spacing: 1px; color: #FFF;">📱 GUEST ORDER MATRIX TERMINAL</h2>
+                        <div id="manualBypassWarningText" style="font-size: 0.75rem; color: #FFB300; margin-top: 5px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">
+                            ⚠️ MANUAL BYPASS ACCESS: CONTEXT ACCESS LOCK DISABLED
+                        </div>
+                    </div>
+                    <!-- Target Dropdown Option Menu Component -->
+                    <select id="originNodeContainer" style="background: #000; color: #FFB300; border: 1px solid #FFB300; padding: 10px 15px; font-weight: bold; font-size: 0.9rem; outline: none; cursor: pointer; border-radius: 2px;">
+                        <!-- Automatically generated via core application runtime scripts loop -->
+                    </select>
+                </div>
+
+                <!-- Taste KOT Modifiers Selection Node Pod -->
+                <div class="modifier-card-anchor" style="background: #1A1A24; padding: 20px; border-radius: 3px; border-bottom: 2px solid rgba(255,255,255,0.05); margin-bottom: 30px;">
+                    <h4 style="margin: 0 0 15px 0; font-size: 0.85rem; letter-spacing: 1px; color: #A4A4AF; text-transform: uppercase;">SELECT TASTE MODIFIERS / KOT LABELS:</h4>
+                    
+                    <div class="chip-flex-row" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px;">
+                        <button class="flat-chip" style="background: #0F0F14; color: #FFF; border: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; font-size: 0.8rem; font-weight: bold; cursor: pointer; border-radius: 2px; transition: all 0.2s;">Salt Jyada</button>
+                        <button class="flat-chip" style="background: #0F0F14; color: #FFF; border: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; font-size: 0.8rem; font-weight: bold; cursor: pointer; border-radius: 2px; transition: all 0.2s;">Salt Kam</button>
+                        <button class="flat-chip" style="background: #0F0F14; color: #FFF; border: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; font-size: 0.8rem; font-weight: bold; cursor: pointer; border-radius: 2px; transition: all 0.2s;">Sugar Jyada</button>
+                        <button class="flat-chip" style="background: #0F0F14; color: #FFF; border: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; font-size: 0.8rem; font-weight: bold; cursor: pointer; border-radius: 2px; transition: all 0.2s;">Sugar Kam</button>
+                        <button class="flat-chip" style="background: #0F0F14; color: #FFF; border: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; font-size: 0.8rem; font-weight: bold; cursor: pointer; border-radius: 2px; transition: all 0.2s;">Without Sugar</button>
+                        <button class="flat-chip" style="background: #0F0F14; color: #FFF; border: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; font-size: 0.8rem; font-weight: bold; cursor: pointer; border-radius: 2px; transition: all 0.2s;">Spicy Jyada</button>
+                        <button class="flat-chip" style="background: #0F0F14; color: #FFF; border: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; font-size: 0.8rem; font-weight: bold; cursor: pointer; border-radius: 2px; transition: all 0.2s;">Oil Kam</button>
+                    </div>
+                    
+                    <input type="text" id="customGuestRemark" class="custom-textarea-input" placeholder="Enter custom food specifications or liquor deployment descriptions..." style="width: 100%; box-sizing: border-box; background: #0F0F14; color: #FFF; border: 1px solid rgba(255,255,255,0.1); padding: 12px; font-size: 0.85rem; border-radius: 2px; outline: none;">
+                </div>
+
+                <!-- Products Action Dynamic Selection Matrix Grid Layout -->
+                <div class="guest-items-grid" style="display: flex; flex-direction: column; gap: 12px;">
+                    
+                    <!-- Item 1 Card Matrix -->
+                    <div class="product-node-card" style="background: #1A1A24; padding: 15px; border-radius: 3px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-left: 2px solid rgba(255,255,255,0.05);">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-size: 1.5rem; background: #0F0F14; padding: 8px; border-radius: 4px;">🍳</span>
+                            <div>
+                                <div class="prod-title" style="font-weight: bold; color: #FFF; font-size: 0.95rem; margin-bottom: 3px;">Spicy Chicken Garlic Rice</div>
+                                <div class="prod-meta" style="font-size: 0.75rem; color: #FFB300; font-weight: bold; letter-spacing: 0.5px;">Category: KITCHEN | Rs. 390</div>
+                            </div>
+                        </div>
+                        <button class="dispatch-action-btn" onclick="executeDataDispatch('Spicy Chicken Garlic Rice', 'KITCHEN', '390')" style="background: #FFB300; color: #000; border: none; padding: 10px 20px; font-size: 0.8rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 2px;">Send Dispatch</button>
+                    </div>
+
+                    <!-- Item 2 Card Matrix -->
+                    <div class="product-node-card" style="background: #1A1A24; padding: 15px; border-radius: 3px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-left: 2px solid rgba(255,255,255,0.05);">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-size: 1.5rem; background: #0F0F14; padding: 8px; border-radius: 4px;">☕</span>
+                            <div>
+                                <div class="prod-title" style="font-weight: bold; color: #FFF; font-size: 0.95rem; margin-bottom: 3px;">Premium Himalayan Tea</div>
+                                <div class="prod-meta" style="font-size: 0.75rem; color: #FFB300; font-weight: bold; letter-spacing: 0.5px;">Category: KITCHEN | Rs. 120</div>
+                            </div>
+                        </div>
+                        <button class="dispatch-action-btn" onclick="executeDataDispatch('Premium Himalayan Tea', 'KITCHEN', '120')" style="background: #FFB300; color: #000; border: none; padding: 10px 20px; font-size: 0.8rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 2px;">Send Dispatch</button>
+                    </div>
+
+                    <!-- Item 3 Card Matrix -->
+                    <div class="product-node-card" style="background: #1A1A24; padding: 15px; border-radius: 3px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-left: 2px solid rgba(255,255,255,0.05);">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-size: 1.5rem; background: #0F0F14; padding: 8px; border-radius: 4px;">🍾</span>
+                            <div>
+                                <div class="prod-title" style="font-weight: bold; color: #FFF; font-size: 0.95rem; margin-bottom: 3px;">Double Scotch Whisky Shot</div>
+                                <div class="prod-meta" style="font-size: 0.75rem; color: #FFB300; font-weight: bold; letter-spacing: 0.5px;">Category: BAR | Rs. 650</div>
+                            </div>
+                        </div>
+                        <button class="dispatch-action-btn" onclick="executeDataDispatch('Double Scotch Whisky Shot', 'BAR', '650')" style="background: #FFB300; color: #000; border: none; padding: 10px 20px; font-size: 0.8rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 2px;">Send Dispatch</button>
+                    </div>
+
+                    <!-- Item 4 Card Matrix -->
+                    <div class="product-node-card" style="background: #1A1A24; padding: 15px; border-radius: 3px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-left: 2px solid rgba(255,255,255,0.05);">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-size: 1.5rem; background: #0F0F14; padding: 8px; border-radius: 4px;">🧹</span>
+                            <div>
+                                <div class="prod-title" style="font-weight: bold; color: #FFF; font-size: 0.95rem; margin-bottom: 3px;">Housekeeping: Clean Suite Room</div>
+                                <div class="prod-meta" style="font-size: 0.75rem; color: #FFB300; font-weight: bold; letter-spacing: 0.5px;">Category: HOUSEKEEPING | Rs. 0</div>
+                            </div>
+                        </div>
+                        <button class="dispatch-action-btn" onclick="executeDataDispatch('Housekeeping: Clean Suite Room', 'HOUSEKEEPING', '0')" style="background: #FFB300; color: #000; border: none; padding: 10px 20px; font-size: 0.8rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 2px;">Send Dispatch</button>
+                    </div>
+
+                </div>
+                
+                <!-- Back To Core System Navigation Gateway Button Line -->
+                <button class="flat-btn" style="margin-top: 30px; width: 100%; box-sizing: border-box; padding: 14px; background-color: #14141C; color: #FFF; border: 1px solid rgba(255,255,255,0.1); font-weight: bold; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;" onclick="resetToGateway()">Back To Gateway</button>
+            </div>
+        </div>
+    </div>
+    <div id="qrGeneratorModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center; padding:20px;">
+        <div style="background:#14141C; border:2px solid #FFB300; padding:30px; max-width:450px; width:100%; text-align:center; color:#FFF; box-shadow:0 0 25px rgba(255,179,0,0.3); border-radius:4px;">
+            <h3 style="color:#FFB300; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:15px;">Dynamic VVIP QR Generator</h3>
+            <p style="font-size:0.85rem; color:#8C8C96; margin-bottom:20px;">Select target node to stream live secure bypass authentication routing vector.</p>
+            
+            <select id="qrTargetNodeSelect" style="width:100%; padding:14px; background:#000; color:#FFB300; border:1px solid #FFB300; font-weight:700; margin-bottom:25px; outline:none;">
+                <option value="" disabled selected>-- Choose Target Table/Room --</option>
+            </select>
+
+            <div id="qrcode" style="background:#FFF; padding:15px; display:inline-block; margin-bottom:20px; min-width:180px; min-height:180px; border-radius:4px;">
+                <span style="color:#000; font-size:0.85rem; display:block; margin-top:80px; font-weight:bold;">Select Node...</span>
+            </div>
+
+            <div style="display:flex; gap:15px; margin-top:15px;">
+                <button onclick="window.print()" style="flex:1; padding:12px; background:#2E7D32; color:#FFF; border:none; font-weight:700; cursor:pointer; text-transform:uppercase; font-size:0.8rem; letter-spacing:1px;">Print Sticker</button>
+                <button onclick="closeQRModal()" style="flex:1; padding:12px; background:#D32F2F; color:#FFF; border:none; font-weight:700; cursor:pointer; text-transform:uppercase; font-size:0.8rem; letter-spacing:1px;">Close Portal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
